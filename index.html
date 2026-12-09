@@ -152,8 +152,8 @@ footer b{color:var(--txt)}
 </div>
 
 <div class="hero">
-<span class="pill ok">Propuesta · Plan Gold · Diciembre 2026</span>
-<h1>Tarjetas corporativas con <span class="green">legalización de gastos con IA</span>, pagos a proveedores con dispersión a cuentas y un Plan Gold que se paga solo.</h1>
+<span class="pill ok">Propuesta · Plan Enterprise · Diciembre 2026</span>
+<h1>Tarjetas corporativas con <span class="green">legalización de gastos con IA</span>, pagos a proveedores con dispersión a cuentas y un Plan Enterprise que se paga solo.</h1>
 <p class="lead">Para Divemotor Colombia, sobre un gasto de referencia de COP 1.000 millones al mes en tarjetas: hasta 37 días sin intereses, sin 4x1000, 1% de cashback y un agente de IA que recibe el soporte de cada compra y deja el gasto listo para legalizar y cargar al ERP.</p>
 <div class="stats">
 <div class="stat"><b>COP 1.000M</b><span>gasto mensual de referencia</span></div>
@@ -174,15 +174,15 @@ footer b{color:var(--txt)}
 <div class="sh">
 <div>
 <h2>Simulador de eficiencia financiera</h2>
-<p>Calculado sobre COP 1.000 millones al mes en pagos con tarjeta y el Plan Gold. Mueve la barra para simular otros niveles de consumo (hasta COP 2.000 millones); con el botón puedes ver y ajustar los demás supuestos.</p>
+<p>Calculado sobre COP 1.000 millones al mes en pagos con tarjeta y el Plan Enterprise con el 50% de descuento aprobado. Mueve la barra para simular otros niveles de consumo (hasta COP 2.000 millones); con el botón puedes ver y ajustar los demás supuestos.</p>
 </div>
 <button class="toggle-btn" id="btnCalc" onclick="toggleCalc()">⚙️ Ver cálculos y supuestos</button>
 </div>
 
 <div class="panel" id="calcPanel" hidden>
 <div class="grid">
-<div><label>Plan de la Plataforma</label><input type="text" value="Gold" disabled></div>
-<div><label>Valor Anual del Plan (USD)</label><input type="number" id="planUSD" value="6000" min="0" step="100"></div>
+<div><label>Plan de la Plataforma</label><input type="text" value="Enterprise" disabled></div>
+<div><label>Valor Anual del Plan (USD)</label><input type="number" id="planUSD" value="6000" min="0" step="100"><div class="hint">Plan Enterprise USD 12.000/año con 50% de descuento aprobado.</div></div>
 <div><label>TRM del día (COP/USD)</label><input type="number" id="trm" value="3490.52" min="0" step="0.01"><div class="hint">TRM vigente al 9 de diciembre de 2026 (editable). El valor se pacta en COP a la TRM del día de la firma.</div></div>
 <div><label>Gravamen 4x1000 (GMF) · anual</label><input type="text" id="gmfPrev" disabled></div>
 <div><label>Cashback 1% · primeros 6 meses</label><input type="text" id="cbPrev" disabled></div>
@@ -313,8 +313,9 @@ footer b{color:var(--txt)}
 <div class="sh"><div><h2>Resumen del plan</h2></div></div>
 <div class="plan">
 <div class="pc g">
-<h3>Plan Gold</h3>
-<div class="price">USD 6.000 <span style="font-size:15px;color:var(--mut);font-weight:500">/ año</span></div>
+<h3>Plan Enterprise</h3>
+<div style="color:var(--mut);font-size:15px;margin-top:6px"><s>USD 12.000 / año</s> <span class="pill ok" style="margin:0 0 0 8px;padding:3px 10px">−50% aprobado</span></div>
+<div class="price" style="margin-top:2px">USD 6.000 <span style="font-size:15px;color:var(--mut);font-weight:500">/ año</span></div>
 <div style="color:var(--mut);font-size:14px;margin:-8px 0 14px">≈ <span class="planCop">—</span> al año · se pacta en COP a la TRM del día de la firma</div>
 <ul>
 <li>Tarjetas físicas y virtuales · creación masiva</li>
@@ -322,6 +323,15 @@ footer b{color:var(--txt)}
 <li>Agente de IA para legalización de gastos</li>
 <li>Política de viáticos cargada y control de cumplimiento</li>
 <li>Conciliación por API o archivo con la estructura de su ERP</li>
+</ul>
+</div>
+<div class="pc g">
+<h3>🎁 Descuentos aprobados</h3>
+<div class="price" style="font-size:22px">Sin costos de entrada</div>
+<ul>
+<li><b>50% de descuento en el Plan Enterprise:</b> pasa de USD 12.000 a USD 6.000 al año (≈ <span class="dctoCop">—</span> de ahorro anual)</li>
+<li><b>Onboarding fee:</b> no se cobra</li>
+<li><b>Comisión por disponibilidad de recursos del cupo rotativo</b> (la que cobran los bancos por tener el cupo disponible): no se cobra</li>
 </ul>
 </div>
 <div class="pc">
@@ -371,6 +381,7 @@ set('t1',cop(t1));set('n1',cop(n1));set('t2',cop(t2));set('n2',cop(n2));
 document.querySelectorAll('.cost').forEach(function(e){e.textContent=cop(costo);});
 set('roe1',pct(r1));set('roe2',pct(r2));
 document.querySelectorAll('.planCop').forEach(function(e){e.textContent='COP '+Math.round(costo).toLocaleString('es-CO');});
+document.querySelectorAll('.dctoCop').forEach(function(e){e.textContent='COP '+Math.round(6000*trm).toLocaleString('es-CO');});
 set('planNet',cop(n1)+' neto · año 1');
 var cp=v('claraPct')/100, cbClara=gasto*12*cp;
 var cpTxt=(cp*100).toLocaleString('es-CO',{minimumFractionDigits:2,maximumFractionDigits:2})+'%';
